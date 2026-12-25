@@ -1,3 +1,10 @@
+if ("scrollRestoration" in history) {
+  history.scrollRestoration = "manual";
+}
+document.documentElement.style.scrollBehavior = "auto";
+window.scrollTo(0, 0);
+requestAnimationFrame(() => document.documentElement.style.removeProperty("scroll-behavior"));
+
 const params = new URLSearchParams(window.location.search);
 const giftKey = params.get("gift")?.toLowerCase() || "mama";
 const gift = gifts[giftKey] || gifts.mama;
@@ -201,7 +208,6 @@ letterButton.addEventListener("click", () => {
   letterContent.classList.toggle("is-visible", isOpen);
   letterContent.setAttribute("aria-hidden", String(!isOpen));
   if (isOpen) {
-    localStorage.setItem(`christmas-letter-${giftKey}`, "true");
     window.setTimeout(() => letterContent.scrollIntoView({ behavior: "smooth", block: "center" }), 350);
   }
 });
@@ -256,12 +262,6 @@ renderExperiences();
 renderRestaurants();
 renderGallery();
 renderRestaurantWheel();
-if (localStorage.getItem(`christmas-letter-${giftKey}`) === "true") {
-  letterButton.classList.add("is-open");
-  letterButton.setAttribute("aria-expanded", "true");
-  letterContent.classList.add("is-visible");
-  letterContent.setAttribute("aria-hidden", "false");
-}
 const savedExperience = localStorage.getItem(`christmas-experience-${giftKey}`);
 if (savedExperience && gift.experiences.some(({ id }) => id === savedExperience)) {
   showExperienceSelection(savedExperience);

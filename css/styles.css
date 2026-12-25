@@ -68,6 +68,11 @@ h2 { margin-bottom: 1rem; font-size: clamp(2rem, 8vw, 3.5rem); }
 .reveal-section, .letter-section, .restaurants-section, .gallery-section, .closing-section, .acceptance-section { padding: 5rem 1.25rem; }
 .reveal-section { opacity: 0; transform: translateY(2rem); transition: opacity .7s ease, transform .7s ease; }
 .reveal-section.is-visible { opacity: 1; transform: none; }
+.reveal-section > .letter-section { max-width: 28rem; margin: -2rem auto 2rem; padding: 1rem 1.25rem 1.5rem }
+.reveal-section > .letter-section .section-heading { margin-bottom: 0; }
+.reveal-section > .letter-section h2 { font-size: clamp(2rem, 8vw, 2.7rem); }
+.reveal-section > .letter-section .section-heading h2 { margin-bottom: 0; }
+.reveal-section > .letter-section .letter-envelope { margin: .25rem auto 1.5rem; }
 .voucher-card { position: relative; max-width: 28rem; margin: 2rem auto; padding: 2.3rem 1.5rem; overflow: hidden; border: 1px solid rgba(201,156,80,.4); border-radius: 1rem; color: var(--cream); text-align: center; background: var(--green); box-shadow: 0 1rem 2.5rem rgba(23,61,54,.16); }
 .voucher-card::before, .voucher-card::after { position: absolute; width: 5rem; height: 5rem; border: 1px solid rgba(201,156,80,.45); border-radius: 50%; content: ""; }
 .voucher-card::before { top: -2.5rem; left: -2.5rem; }
@@ -81,18 +86,13 @@ h2 { margin-bottom: 1rem; font-size: clamp(2rem, 8vw, 3.5rem); }
 .meal-icon { color: var(--red); font-size: 1.7rem; }
 .meal-note h3 { margin-bottom: .25rem; font-family: "Playfair Display", serif; font-size: 1.25rem; }
 .meal-note p { margin: 0; color: var(--muted); font-size: .86rem; }
-.letter-section { background: var(--paper); }
-.letter-envelope { position: relative; display: block; width: min(100%, 19rem); height: 13rem; margin: 2rem auto 1.5rem; padding: 0; border: 0; background: transparent; cursor: pointer; perspective: 40rem; }
-.letter-envelope__body { position: absolute; right: 0; bottom: 0; left: 0; height: 9rem; border-radius: .4rem; background: var(--red); box-shadow: 0 1rem 2rem rgba(23,61,54,.15); }
+.letter-envelope { position: relative; display: block; width: min(100%, 19rem); height: 11.25rem; margin: 2rem auto 1.5rem; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.letter-envelope__body { position: absolute; z-index: 3; right: 0; bottom: 0; left: 0; height: 9rem; border-radius: .4rem; background: var(--red); box-shadow: 0 1rem 2rem rgba(23,61,54,.15); pointer-events: none; }
 .letter-envelope__body::before, .letter-envelope__body::after { position: absolute; bottom: 0; width: 50%; height: 100%; content: ""; }
 .letter-envelope__body::before { left: 0; background: linear-gradient(35deg, transparent 49%, #d16b5a 50%); }
 .letter-envelope__body::after { right: 0; background: linear-gradient(-35deg, transparent 49%, #d16b5a 50%); }
-.letter-envelope__flap { position: absolute; z-index: 3; top: 4rem; right: 0; left: 0; height: 7rem; border-radius: .4rem; background: #c26051; clip-path: polygon(0 0, 100% 0, 50% 72%); transform-origin: top; transition: transform .7s ease; }
-.letter-envelope__paper { position: absolute; z-index: 2; top: 2.5rem; right: 1rem; left: 1rem; height: 8.5rem; padding: 1rem; border-radius: .2rem; color: var(--green); text-align: left; background: #fffdf8; box-shadow: 0 .2rem .5rem rgba(0,0,0,.12); transition: transform .7s ease; }
-.letter-paper-preview { font-family: "Playfair Display", serif; font-size: 1.15rem; }
-.letter-paper-preview strong { color: var(--red); }
-.letter-envelope.is-open .letter-envelope__flap { transform: rotateX(180deg); }
-.letter-envelope.is-open .letter-envelope__paper { transform: translateY(-3.2rem); }
+.letter-envelope__flap { position: absolute; z-index: 4; top: 2.25rem; right: 0; left: 0; height: 7rem; background: #c26051; clip-path: polygon(0 0, 100% 0, 50% 72%); transition: transform .7s ease, clip-path .7s ease; }
+.letter-envelope.is-open .letter-envelope__flap { transform: translateY(-7rem); clip-path: polygon(0 100%, 100% 100%, 50% 0); }
 .letter-content { max-width: 36rem; margin: 0 auto; padding: 0 1rem; opacity: 0; transform: translateY(-1rem); transition: opacity .6s ease, transform .6s ease; pointer-events: none; }
 .letter-content.is-visible { opacity: 1; transform: none; pointer-events: auto; }
 .letter-greeting { margin-bottom: 1rem; color: var(--green); font-family: "Playfair Display", serif; font-size: 1.4rem; }
