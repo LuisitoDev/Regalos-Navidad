@@ -15,6 +15,9 @@ const revealSection = $("#reveal");
 const letterButton = $("#open-letter");
 const letterContent = $("#letter-content");
 const experienceList = $("#experience-list");
+const surpriseRevealButton = $("#show-surprise");
+const surpriseSection = $("#sorpresa");
+const restaurantsSection = $("#restaurantes");
 const restaurantList = $("#restaurant-list");
 const selectionStatus = $("#selection-status");
 const acceptanceCard = $("#acceptance-card");
@@ -115,6 +118,13 @@ openButton.addEventListener("click", () => {
   openButton.disabled = true;
   revealSection.classList.add("is-visible");
   window.setTimeout(() => revealSection.scrollIntoView({ behavior: "smooth", block: "start" }), 500);
+});
+
+surpriseRevealButton.addEventListener("click", () => {
+  surpriseSection.hidden = false;
+  restaurantsSection.hidden = false;
+  surpriseRevealButton.hidden = true;
+  window.setTimeout(() => surpriseSection.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
 });
 
 letterButton.addEventListener("click", () => {

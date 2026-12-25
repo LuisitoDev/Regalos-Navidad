@@ -74,17 +74,24 @@
             <p>El regalo puede ser una experiencia, un momento o todo junto.</p>
           </div>
           <div class="experience-grid" id="experience-list"></div>
+        </section>
+
+        <button class="step-button surprise-reveal-button" id="show-surprise" type="button" aria-controls="sorpresa">
+          <span>Y una sorpresa más</span>
+          <span class="surprise-reveal-hint">Da clic para descubrirla <span aria-hidden="true">↓</span></span>
+        </button>
+
+        <section class="experiences-section surprise-section" id="sorpresa" aria-labelledby="surprise-title" hidden>
           <aside class="experience-surprise">
             <img src="assets/photos/family-table.svg" alt="" loading="lazy" />
             <div class="experience-card__content">
-              <p class="experience-label">Y una sorpresa más</p>
-              <h3>Una salida a comer juntos</h3>
+              <h2 id="surprise-title">Una salida a comer juntos</h2>
               <p>También nos espera una comida para compartir. Yo invito.</p>
             </div>
           </aside>
         </section>
 
-        <section class="restaurants-section" id="restaurantes" aria-labelledby="restaurants-title">
+        <section class="restaurants-section" id="restaurantes" aria-labelledby="restaurants-title" hidden>
           <div class="section-heading">
             <p class="eyebrow">Elige la experiencia</p>
             <h2 id="restaurants-title">¿Dónde comemos?</h2>
