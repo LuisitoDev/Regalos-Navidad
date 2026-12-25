@@ -21,9 +21,11 @@ Sitio estático, mobile-first y sin backend para compartir un regalo personaliza
 
 1. Abre `js/gifts.js`.
 2. Duplica o edita un registro (`mama`, `papa`, etc.).
-3. Cambia nombre, mensajes, restaurantes y rutas de fotos.
+3. Cambia nombre, mensajes, experiencias, actividades, restaurantes y rutas de fotos.
 4. Coloca tus imágenes optimizadas dentro de `assets/photos/` y `assets/restaurants/`.
 5. Comparte una URL por persona: `?gift=mama`.
+
+Cada familiar puede tener cuatro experiencias configurables en `experiences`: **Día de compras**, **Salida a comer**, **Día de aventura** y **Experiencia completa**. Las actividades del día de aventura se definen en `adventures`. La experiencia completa muestra claramente que el cupón de `$1,000 MXN` es solo para compras; la comida y la actividad son gastos adicionales patrocinados.
 
 Las fotos de ejemplo son SVG locales para que el proyecto funcione inmediatamente y cargue rápido. Puedes reemplazarlas por `.jpg`, `.webp` o `.png` sin cambiar la plantilla.
 

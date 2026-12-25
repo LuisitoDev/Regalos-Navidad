@@ -5,6 +5,8 @@ const gift = gifts[giftKey] || gifts.mama;
 const $ = (selector) => document.querySelector(selector);
 const openButton = $("#open-gift");
 const revealSection = $("#reveal");
+const experienceList = $("#experience-list");
+const experienceStatus = $("#experience-status");
 const restaurantList = $("#restaurant-list");
 const selectionStatus = $("#selection-status");
 const toast = $("#toast");
@@ -13,6 +15,41 @@ const lightbox = $("#lightbox");
 document.title = `Un regalo para ${gift.name}`;
 $("#welcome-message").textContent = `${gift.name}, ${gift.welcome}`;
 $("#closing-message").textContent = gift.closing;
+
+function renderExperiences() {
+  experienceList.innerHTML = gift.experiences
+    .map(
+      (experience) => `
+        <article class="experience-card experience-card--${experience.id}" data-experience="${experience.id}">
+          <img src="${experience.image}" alt="" loading="lazy" />
+          <div class="experience-card__content">
+            <p class="experience-label">${experience.label}</p>
+            <h3>${experience.title}</h3>
+            <p>${experience.description}</p>
+            <p class="experience-detail">${experience.detail}</p>
+            ${
+              experience.id === "aventura"
+                ? `<div class="adventure-options">
+                    <p class="adventure-title">Elige la actividad:</p>
+                    ${gift.adventures
+                      .map(
+                        (adventure) => `
+                          <button class="adventure-option" type="button" data-adventure="${adventure.name}">
+                            <strong>${adventure.name}</strong><span>${adventure.description}</span>
+                          </button>
+                        `
+                      )
+                      .join("")}
+                  </div>`
+                : ""
+            }
+            <button class="experience-button" type="button">Elegir esta opción</button>
+          </div>
+        </article>
+      `
+    )
+    .join("");
+}
 
 function renderRestaurants() {
   restaurantList.innerHTML = gift.restaurants
@@ -55,6 +92,27 @@ function showSelection(name) {
   localStorage.setItem(`christmas-gift-${giftKey}`, name);
 }
 
+function showExperienceSelection(id) {
+  document.querySelectorAll(".experience-card").forEach((card) => {
+    card.classList.toggle("is-selected", card.dataset.experience === id);
+  });
+  const selected = gift.experiences.find((experience) => experience.id === id);
+  if (!selected) return;
+  experienceStatus.textContent = `Elegiste: ${selected.label}.`;
+  localStorage.setItem(`christmas-experience-${giftKey}`, id);
+}
+
+function showAdventureSelection(name) {
+  document.querySelectorAll(".adventure-option").forEach((option) => {
+    option.classList.toggle("is-selected", option.dataset.adventure === name);
+  });
+  const adventure = gift.adventures.find((option) => option.name === name);
+  if (!adventure) return;
+  showExperienceSelection("aventura");
+  experienceStatus.textContent = `Aventura elegida: ${adventure.name}.`;
+  localStorage.setItem(`christmas-adventure-${giftKey}`, name);
+}
+
 function showToast(message) {
   toast.textContent = message;
   toast.classList.add("is-visible");
@@ -66,6 +124,21 @@ openButton.addEventListener("click", () => {
   openButton.disabled = true;
   revealSection.classList.add("is-visible");
   window.setTimeout(() => revealSection.scrollIntoView({ behavior: "smooth", block: "start" }), 500);
+});
+
+experienceList.addEventListener("click", (event) => {
+  const adventureOption = event.target.closest(".adventure-option");
+  if (adventureOption) {
+    showAdventureSelection(adventureOption.dataset.adventure);
+    showToast(`Elegiste ${adventureOption.dataset.adventure}`);
+    return;
+  }
+
+  const button = event.target.closest(".experience-button");
+  if (!button) return;
+  const card = button.closest(".experience-card");
+  showExperienceSelection(card.dataset.experience);
+  showToast(`Elegiste ${card.querySelector(".experience-label").textContent}`);
 });
 
 restaurantList.addEventListener("click", (event) => {
@@ -96,8 +169,17 @@ lightbox.addEventListener("click", (event) => {
   if (event.target === lightbox) lightbox.close();
 });
 
+renderExperiences();
 renderRestaurants();
 renderGallery();
+const savedExperience = localStorage.getItem(`christmas-experience-${giftKey}`);
+if (savedExperience && gift.experiences.some(({ id }) => id === savedExperience)) {
+  showExperienceSelection(savedExperience);
+}
+const savedAdventure = localStorage.getItem(`christmas-adventure-${giftKey}`);
+if (savedAdventure && gift.adventures.some(({ name }) => name === savedAdventure)) {
+  showAdventureSelection(savedAdventure);
+}
 const savedRestaurant = localStorage.getItem(`christmas-gift-${giftKey}`);
 if (savedRestaurant && gift.restaurants.some(({ name }) => name === savedRestaurant)) {
   showSelection(savedRestaurant);
