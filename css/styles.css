@@ -66,13 +66,16 @@ h2 { margin-bottom: 1rem; font-size: clamp(2rem, 8vw, 3.5rem); }
 
 .content-shell { max-width: 70rem; margin: auto; overflow: hidden; }
 .reveal-section, .letter-section, .restaurants-section, .gallery-section, .closing-section, .acceptance-section { padding: 5rem 1.25rem; }
-.reveal-section { opacity: 0; transform: translateY(2rem); transition: opacity .7s ease, transform .7s ease; }
+.reveal-section { padding-bottom: 1.5rem; opacity: 0; transform: translateY(2rem); transition: opacity .7s ease, transform .7s ease; }
 .reveal-section.is-visible { opacity: 1; transform: none; }
-.reveal-section > .letter-section { max-width: 28rem; margin: -2rem auto 2rem; padding: 1rem 1.25rem 1.5rem }
+.reveal-section > .letter-section { max-width: 28rem; margin: -2rem auto 2rem; padding: 1rem 1.25rem 0 }
 .reveal-section > .letter-section .section-heading { margin-bottom: 0; }
 .reveal-section > .letter-section h2 { font-size: clamp(2rem, 8vw, 2.7rem); }
 .reveal-section > .letter-section .section-heading h2 { margin-bottom: 0; }
 .reveal-section > .letter-section .letter-envelope { margin: .25rem auto 1.5rem; }
+.step-button { display: flex; width: fit-content; align-items: center; gap: .6rem; margin: 0 auto; padding: .75rem 1.2rem; border: 1px solid var(--green); border-radius: 2rem; color: var(--gold); background: var(--green); font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-decoration: none; transition: transform .2s, background .2s; }
+.step-button:hover { background: var(--green-light); transform: translateY(-2px); }
+.step-button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 .voucher-card { position: relative; max-width: 28rem; margin: 2rem auto; padding: 2.3rem 1.5rem; overflow: hidden; border: 1px solid rgba(201,156,80,.4); border-radius: 1rem; color: var(--cream); text-align: center; background: var(--green); box-shadow: 0 1rem 2.5rem rgba(23,61,54,.16); }
 .voucher-card::before, .voucher-card::after { position: absolute; width: 5rem; height: 5rem; border: 1px solid rgba(201,156,80,.45); border-radius: 50%; content: ""; }
 .voucher-card::before { top: -2.5rem; left: -2.5rem; }
@@ -109,12 +112,13 @@ h2 { margin-bottom: 1rem; font-size: clamp(2rem, 8vw, 3.5rem); }
 .experience-card:hover, .experience-card.is-selected { border-color: var(--gold); box-shadow: 0 .8rem 1.8rem rgba(0,0,0,.2); transform: translateY(-2px); }
 .experience-card img { display: block; width: 100%; height: 10rem; object-fit: cover; }
 .experience-card__content { padding: 1.15rem; }
+.experience-surprise { max-width: 28rem; margin: 2rem auto 0; overflow: hidden; border: 1px solid rgba(201,156,80,.35); border-radius: .8rem; background: #234b42; }
+.experience-surprise img { display: block; width: 100%; height: 10rem; object-fit: cover; }
+.experience-surprise .experience-card__content > p:last-child { margin-bottom: 0; color: #d3e0d9; font-size: .86rem; }
 .experience-label { margin-bottom: .45rem; color: var(--gold); font-size: .68rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
 .experience-card h3 { margin-bottom: .45rem; font-family: "Playfair Display", serif; font-size: 1.55rem; }
 .experience-card__content > p:not(.experience-label):not(.experience-detail) { margin-bottom: .8rem; color: #d3e0d9; font-size: .86rem; }
 .experience-detail { margin-bottom: 1rem; color: #f0d59c; font-size: .74rem; font-weight: 700; }
-.experience-button { padding: .5rem .8rem; border: 1px solid #c4d4cc; border-radius: 2rem; color: var(--cream); background: transparent; font-size: .75rem; cursor: pointer; }
-.is-selected .experience-button { border-color: var(--gold); color: var(--green); background: var(--gold); }
 .adventure-options { margin: 1rem 0; padding-top: .9rem; border-top: 1px solid rgba(196,212,204,.2); }
 .adventure-title { margin-bottom: .5rem; color: #f0d59c; font-size: .75rem; font-weight: 700; }
 .adventure-option { display: block; width: 100%; margin-top: .45rem; padding: .65rem .75rem; border: 1px solid rgba(196,212,204,.3); border-radius: .5rem; color: var(--cream); text-align: left; background: rgba(255,255,255,.04); cursor: pointer; }
@@ -188,6 +192,7 @@ h2 { margin-bottom: 1rem; font-size: clamp(2rem, 8vw, 3.5rem); }
 
 @media (min-width: 640px) {
   .reveal-section, .letter-section, .restaurants-section, .gallery-section, .closing-section, .acceptance-section, .roulette-section { padding: 7rem 2rem; }
+  .reveal-section { padding-bottom: 1.5rem; }
   .restaurant-grid { grid-template-columns: 1fr 1fr; }
   .experience-grid { grid-template-columns: 1fr 1fr; }
   .restaurant-card { display: block; }

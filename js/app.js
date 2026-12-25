@@ -15,7 +15,6 @@ const revealSection = $("#reveal");
 const letterButton = $("#open-letter");
 const letterContent = $("#letter-content");
 const experienceList = $("#experience-list");
-const experienceStatus = $("#experience-status");
 const restaurantList = $("#restaurant-list");
 const selectionStatus = $("#selection-status");
 const wheel = $("#restaurant-wheel");
@@ -65,24 +64,7 @@ function renderExperiences() {
             <p class="experience-label">${experience.label}</p>
             <h3>${experience.title}</h3>
             <p>${experience.description}</p>
-            <p class="experience-detail">${experience.detail}</p>
-            ${
-              experience.id === "aventura"
-                ? `<div class="adventure-options">
-                    <p class="adventure-title">Elige la actividad:</p>
-                    ${gift.adventures
-                      .map(
-                        (adventure) => `
-                          <button class="adventure-option" type="button" data-adventure="${adventure.name}">
-                            <strong>${adventure.name}</strong><span>${adventure.description}</span>
-                          </button>
-                        `
-                      )
-                      .join("")}
-                  </div>`
-                : ""
-            }
-            <button class="experience-button" type="button">Elegir esta opción</button>
+            ${experience.detail ? `<p class="experience-detail">${experience.detail}</p>` : ""}
           </div>
         </article>
       `
@@ -168,27 +150,6 @@ function celebrateAcceptance() {
   showToast("¡Regalo aceptado! ✨");
 }
 
-function showExperienceSelection(id) {
-  document.querySelectorAll(".experience-card").forEach((card) => {
-    card.classList.toggle("is-selected", card.dataset.experience === id);
-  });
-  const selected = gift.experiences.find((experience) => experience.id === id);
-  if (!selected) return;
-  experienceStatus.textContent = `Elegiste: ${selected.label}.`;
-  localStorage.setItem(`christmas-experience-${giftKey}`, id);
-}
-
-function showAdventureSelection(name) {
-  document.querySelectorAll(".adventure-option").forEach((option) => {
-    option.classList.toggle("is-selected", option.dataset.adventure === name);
-  });
-  const adventure = gift.adventures.find((option) => option.name === name);
-  if (!adventure) return;
-  showExperienceSelection("aventura");
-  experienceStatus.textContent = `Aventura elegida: ${adventure.name}.`;
-  localStorage.setItem(`christmas-adventure-${giftKey}`, name);
-}
-
 function showToast(message) {
   toast.textContent = message;
   toast.classList.add("is-visible");
@@ -210,21 +171,6 @@ letterButton.addEventListener("click", () => {
   if (isOpen) {
     window.setTimeout(() => letterContent.scrollIntoView({ behavior: "smooth", block: "center" }), 350);
   }
-});
-
-experienceList.addEventListener("click", (event) => {
-  const adventureOption = event.target.closest(".adventure-option");
-  if (adventureOption) {
-    showAdventureSelection(adventureOption.dataset.adventure);
-    showToast(`Elegiste ${adventureOption.dataset.adventure}`);
-    return;
-  }
-
-  const button = event.target.closest(".experience-button");
-  if (!button) return;
-  const card = button.closest(".experience-card");
-  showExperienceSelection(card.dataset.experience);
-  showToast(`Elegiste ${card.querySelector(".experience-label").textContent}`);
 });
 
 restaurantList.addEventListener("click", (event) => {
@@ -262,14 +208,6 @@ renderExperiences();
 renderRestaurants();
 renderGallery();
 renderRestaurantWheel();
-const savedExperience = localStorage.getItem(`christmas-experience-${giftKey}`);
-if (savedExperience && gift.experiences.some(({ id }) => id === savedExperience)) {
-  showExperienceSelection(savedExperience);
-}
-const savedAdventure = localStorage.getItem(`christmas-adventure-${giftKey}`);
-if (savedAdventure && gift.adventures.some(({ name }) => name === savedAdventure)) {
-  showAdventureSelection(savedAdventure);
-}
 const savedRestaurant = localStorage.getItem(`christmas-gift-${giftKey}`);
 if (savedRestaurant && gift.restaurants.some(({ name }) => name === savedRestaurant)) {
   showSelection(savedRestaurant);

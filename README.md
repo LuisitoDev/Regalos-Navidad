@@ -25,7 +25,7 @@ Sitio estático, mobile-first y sin backend para compartir un regalo personaliza
 4. Coloca tus imágenes optimizadas dentro de `assets/photos/` y `assets/restaurants/`.
 5. Comparte una URL por persona: `?gift=mama`.
 
-Cada familiar puede tener cuatro experiencias configurables en `experiences`: **Día de compras**, **Salida a comer**, **Día de aventura** y **Experiencia completa**. Las actividades del día de aventura se definen en `adventures`. La experiencia completa muestra claramente que el cupón de `$1,000 MXN` es solo para compras; la comida y la actividad son gastos adicionales patrocinados.
+Cada familiar puede tener cuatro experiencias configurables en `experiences`: **Día de compras**, **Regalo de tienda en línea**, **Día de aventura** y **Experiencia completa**. La tarjeta de aventura propone planes como cine, estadio, boliche o un paseo, sin pedir elegir una actividad específica. Al final de las tarjetas se revela también una salida a comer juntos.
 
 La propiedad `letter` controla la carta personalizada (`greeting`, `message` y `memories`). La ruleta utiliza los restaurantes definidos para cada familiar y guarda su última elección. La aceptación del regalo, las selecciones y la carta abierta se guardan únicamente en `localStorage`.
 
