@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#173d36" />
+    <meta
+      name="description"
+      content="Un regalo navideño preparado con mucho cariño."
+    />
+    <title>Un regalo para ti</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <div class="snow" aria-hidden="true"></div>
+    <main>
+      <section class="hero" id="inicio">
+        <p class="eyebrow">Navidad <span aria-hidden="true">·</span> 2026</p>
+        <h1>Un regalo hecho<br /><em>para ti</em></h1>
+        <p class="hero-copy" id="welcome-message">
+          Hay algo especial esperándote.
+        </p>
+        <button class="gift-box" id="open-gift" type="button" aria-describedby="open-hint">
+          <span class="gift-lid"></span>
+          <span class="gift-ribbon gift-ribbon--vertical"></span>
+          <span class="gift-ribbon gift-ribbon--horizontal"></span>
+          <span class="gift-body"></span>
+          <span class="gift-bow" aria-hidden="true">✦</span>
+          <span class="sr-only">Abrir mi regalo</span>
+        </button>
+        <p class="open-hint" id="open-hint">Toca el regalo para descubrirlo</p>
+      </section>
+
+      <div class="content-shell">
+        <section class="reveal-section" id="reveal" aria-labelledby="reveal-title">
+          <p class="eyebrow">Para consentirte</p>
+          <h2 id="reveal-title">Un pequeño gran detalle</h2>
+          <div class="voucher-card">
+            <div class="voucher-mark" aria-hidden="true">$</div>
+            <p class="voucher-label">Vale de compras</p>
+            <p class="voucher-amount">$1,000 <span>MXN</span></p>
+            <p class="voucher-note">Patrocinado con cariño por mí</p>
+          </div>
+          <div class="meal-note">
+            <span class="meal-icon" aria-hidden="true">♨</span>
+            <div>
+              <h3>Y una comida juntos</h3>
+              <p>Porque lo mejor de un regalo es compartir el momento.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="restaurants-section" id="restaurantes" aria-labelledby="restaurants-title">
+          <div class="section-heading">
+            <p class="eyebrow">Elige la experiencia</p>
+            <h2 id="restaurants-title">¿Dónde comemos?</h2>
+            <p>Escoge tu favorito y yo me encargo del resto.</p>
+          </div>
+          <div class="restaurant-grid" id="restaurant-list"></div>
+          <button class="surprise-button" id="surprise-me" type="button">
+            <span aria-hidden="true">✦</span> Sorpréndeme
+          </button>
+          <p class="selection-status" id="selection-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="gallery-section" id="recuerdos" aria-labelledby="gallery-title">
+          <div class="section-heading">
+            <p class="eyebrow">Nuestros momentos</p>
+            <h2 id="gallery-title">Recuerdos que abrazan</h2>
+            <p>Un pedacito de todo lo bonito que hemos vivido.</p>
+          </div>
+          <div class="gallery" id="gallery"></div>
+        </section>
+
+        <section class="closing-section" aria-labelledby="closing-title">
+          <span class="closing-star" aria-hidden="true">✦</span>
+          <h2 id="closing-title">Con todo mi cariño</h2>
+          <p id="closing-message"></p>
+          <p class="signature">Con amor,<br /><strong>Luisito</strong></p>
+        </section>
+      </div>
+    </main>
+
+    <dialog class="lightbox" id="lightbox">
+      <button class="lightbox-close" id="close-lightbox" type="button" aria-label="Cerrar foto">×</button>
+      <img id="lightbox-image" src="" alt="" />
+      <p id="lightbox-caption"></p>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="js/gifts.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
