@@ -12,6 +12,7 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; font-size: 17px; }
+html.large-text { font-size: 20px; }
 body {
   margin: 0;
   color: var(--ink);

@@ -8,6 +8,7 @@ requestAnimationFrame(() => document.documentElement.style.removeProperty("scrol
 const params = new URLSearchParams(window.location.search);
 const giftKey = params.get("gift")?.toLowerCase() || "mama";
 const gift = gifts[giftKey] || gifts.mama;
+document.documentElement.classList.toggle("large-text", gift === gifts.mama || gift === gifts.papa);
 const voucherAmount = gift.voucherAmount.toLocaleString("es-MX");
 
 const $ = (selector) => document.querySelector(selector);
