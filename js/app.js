@@ -30,6 +30,7 @@ const lightbox = $("#lightbox");
 document.title = `Un regalo para ${gift.name}`;
 $("#welcome-message").textContent = `${gift.name}, ${gift.welcome}`;
 $("#closing-message").textContent = gift.closing;
+$("#surprise-message").textContent = gift.surpriseMessage;
 $("#letter-preview-name").textContent = gift.name;
 $("#letter-greeting").textContent = gift.letter.greeting;
 $("#letter-message").textContent = gift.letter.message;
@@ -80,7 +81,8 @@ function renderGallery() {
       (photo, index) => `
         <button class="gallery-item gallery-item--${index + 1}" type="button"
           data-src="${photo.src}" data-alt="${photo.alt}" data-caption="${photo.caption}">
-          <img src="${photo.src}" alt="${photo.alt}" loading="lazy" />
+          <img src="${photo.src}" alt="${photo.alt}" loading="lazy"
+            style="object-position: ${photo.objectPosition || "center"}" />
           <span>${photo.caption}</span>
         </button>
       `

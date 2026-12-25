@@ -21,11 +21,11 @@ Sitio estático, mobile-first y sin backend para compartir un regalo personaliza
 
 1. Abre `js/gifts.js`.
 2. Duplica o edita un registro (`mama`, `papa`, etc.).
-3. Cambia nombre, mensajes, experiencias, actividades, restaurantes y rutas de fotos.
-4. Coloca tus imágenes optimizadas dentro de `assets/photos/` y `assets/restaurants/`.
-5. Comparte una URL por persona: `?gift=mama`.
+3. Cambia nombre, mensajes, `surpriseMessage`, experiencias, restaurantes y rutas de fotos.
+4. Las galerías usan carpetas por relación: `assets/photos/mom/`, `dad/`, `brother/` y `sister/`. Actualiza `photos` en `gifts.js` si cambias los nombres de archivo; puedes ajustar el recorte de una foto con `objectPosition` (por ejemplo, `"center top"`).
+5. Comparte una URL por persona: `?gift=mama`, `?gift=papa`, `?gift=brother` o `?gift=sister`.
 
-Cada familiar puede tener cuatro experiencias configurables en `experiences`: **Día de compras**, **Regalo de tienda en línea**, **Día de aventura** y **Experiencia completa**. La tarjeta de aventura propone planes como cine, estadio, boliche o un paseo, sin pedir elegir una actividad específica. Al final de las tarjetas se revela también una salida a comer juntos.
+Las listas compartidas `sharedExperiences` y `sharedRestaurants` aplican a todos los destinatarios para mantener las mismas opciones. La tarjeta de aventura propone planes como cine, estadio, boliche o un paseo, sin pedir elegir una actividad específica. Al final de las tarjetas se revela también una salida a comer juntos.
 
 La propiedad `letter` controla la carta personalizada (`greeting`, `message` y `memories`). El botón **“Sorpréndeme”** elige al azar entre los restaurantes definidos para cada familiar. La aceptación del regalo y las selecciones se guardan únicamente en `localStorage`.
 
