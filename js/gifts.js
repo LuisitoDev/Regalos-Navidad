@@ -5,6 +5,16 @@ const gifts = {
     welcome: "Gracias por llenar cada día de amor, paciencia y hogar.",
     closing:
       "Gracias por ser siempre ese lugar al que puedo volver. Esta Navidad quería regalarte un momento para disfrutar y celebrar todo lo que eres.",
+    letter: {
+      greeting: "Querida mamá:",
+      message:
+        "Quería recordarte lo importante que eres para mí. Gracias por cada abrazo, por cada consejo y por hacer que cualquier lugar se sienta como casa.",
+      memories: [
+        "Las sobremesas que terminan en risas.",
+        "Nuestros paseos sin prisa.",
+        "Cada Navidad que hemos construido juntos."
+      ]
+    },
     experiences: [
       {
         id: "compras",
@@ -63,6 +73,16 @@ const gifts = {
     welcome: "Por todas las historias, consejos y risas que compartimos.",
     closing:
       "Gracias por enseñarme a disfrutar el camino y a celebrar las cosas sencillas. Ahora toca que yo te consienta un poquito.",
+    letter: {
+      greeting: "Querido papá:",
+      message:
+        "Gracias por todas las historias, las enseñanzas y la manera en que siempre encuentras una forma de seguir adelante. Me encanta compartir el camino contigo.",
+      memories: [
+        "Las pláticas que arreglan cualquier día.",
+        "Cada aventura que termina en una buena historia.",
+        "Los momentos sencillos que se vuelven recuerdos enormes."
+      ]
+    },
     experiences: [
       {
         id: "compras",

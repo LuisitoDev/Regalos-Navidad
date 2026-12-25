@@ -27,6 +27,8 @@ Sitio estático, mobile-first y sin backend para compartir un regalo personaliza
 
 Cada familiar puede tener cuatro experiencias configurables en `experiences`: **Día de compras**, **Salida a comer**, **Día de aventura** y **Experiencia completa**. Las actividades del día de aventura se definen en `adventures`. La experiencia completa muestra claramente que el cupón de `$1,000 MXN` es solo para compras; la comida y la actividad son gastos adicionales patrocinados.
 
+La propiedad `letter` controla la carta personalizada (`greeting`, `message` y `memories`). La ruleta utiliza los restaurantes definidos para cada familiar y guarda su última elección. La aceptación del regalo, las selecciones y la carta abierta se guardan únicamente en `localStorage`.
+
 Las fotos de ejemplo son SVG locales para que el proyecto funcione inmediatamente y cargue rápido. Puedes reemplazarlas por `.jpg`, `.webp` o `.png` sin cambiar la plantilla.
 
 ## Ejecutar localmente

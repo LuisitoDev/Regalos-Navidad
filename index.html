@@ -56,6 +56,28 @@
           </div>
         </section>
 
+        <section class="letter-section" id="carta" aria-labelledby="letter-title">
+          <div class="section-heading">
+            <p class="eyebrow">Unas palabras para ti</p>
+            <h2 id="letter-title">Abrir carta</h2>
+            <p>Hay cosas que merecen leerse despacio.</p>
+          </div>
+          <button class="letter-envelope" id="open-letter" type="button" aria-expanded="false">
+            <span class="letter-envelope__flap"></span>
+            <span class="letter-envelope__paper">
+              <span class="letter-paper-preview">Una carta para <strong id="letter-preview-name">ti</strong></span>
+            </span>
+            <span class="letter-envelope__body"></span>
+            <span class="sr-only">Abrir carta personalizada</span>
+          </button>
+          <article class="letter-content" id="letter-content" aria-hidden="true">
+            <p class="letter-greeting" id="letter-greeting"></p>
+            <p id="letter-message"></p>
+            <div class="letter-memories" id="letter-memories"></div>
+            <p class="letter-signature">Con todo mi cariño,<br /><strong>Luisito</strong></p>
+          </article>
+        </section>
+
         <section class="experiences-section" id="experiencias" aria-labelledby="experiences-title">
           <div class="section-heading">
             <p class="eyebrow">Elige cómo celebramos</p>
@@ -79,6 +101,24 @@
           <p class="selection-status" id="selection-status" role="status" aria-live="polite"></p>
         </section>
 
+        <section class="roulette-section" id="ruleta" aria-labelledby="roulette-title">
+          <div class="section-heading">
+            <p class="eyebrow">Dejemos que la suerte decida</p>
+            <h2 id="roulette-title">Ruleta de restaurantes</h2>
+            <p>Gírala para descubrir dónde tendremos nuestra comida.</p>
+          </div>
+          <div class="roulette" id="roulette">
+            <span class="roulette-pointer" aria-hidden="true"></span>
+            <div class="restaurant-wheel" id="restaurant-wheel"></div>
+          </div>
+          <p class="roulette-result" id="roulette-result" role="status" aria-live="polite">
+            ¿Listo para girar?
+          </p>
+          <button class="spin-button" id="spin-roulette" type="button">
+            <span aria-hidden="true">✦</span> Girar la ruleta
+          </button>
+        </section>
+
         <section class="gallery-section" id="recuerdos" aria-labelledby="gallery-title">
           <div class="section-heading">
             <p class="eyebrow">Nuestros momentos</p>
@@ -93,6 +133,16 @@
           <h2 id="closing-title">Con todo mi cariño</h2>
           <p id="closing-message"></p>
           <p class="signature">Con amor,<br /><strong>Luisito</strong></p>
+        </section>
+
+        <section class="acceptance-section" id="aceptar" aria-labelledby="acceptance-title">
+          <div class="acceptance-card" id="acceptance-card">
+            <span class="closing-star" aria-hidden="true">✦</span>
+            <h2 id="acceptance-title">¿Aceptas tu regalo?</h2>
+            <p id="acceptance-message">Prometo que será un día muy especial para compartir juntos.</p>
+            <button class="accept-button" id="accept-gift" type="button">¡Acepto mi regalo!</button>
+            <div class="confetti" id="confetti" aria-hidden="true"></div>
+          </div>
         </section>
       </div>
     </main>
