@@ -27,7 +27,7 @@ Sitio estático, mobile-first y sin backend para compartir un regalo personaliza
 
 Cada familiar puede tener cuatro experiencias configurables en `experiences`: **Día de compras**, **Regalo de tienda en línea**, **Día de aventura** y **Experiencia completa**. La tarjeta de aventura propone planes como cine, estadio, boliche o un paseo, sin pedir elegir una actividad específica. Al final de las tarjetas se revela también una salida a comer juntos.
 
-La propiedad `letter` controla la carta personalizada (`greeting`, `message` y `memories`). La ruleta utiliza los restaurantes definidos para cada familiar y guarda su última elección. La aceptación del regalo, las selecciones y la carta abierta se guardan únicamente en `localStorage`.
+La propiedad `letter` controla la carta personalizada (`greeting`, `message` y `memories`). El botón **“Sorpréndeme”** elige al azar entre los restaurantes definidos para cada familiar. La aceptación del regalo y las selecciones se guardan únicamente en `localStorage`.
 
 Las fotos de ejemplo son SVG locales para que el proyecto funcione inmediatamente y cargue rápido. Puedes reemplazarlas por `.jpg`, `.webp` o `.png` sin cambiar la plantilla.
 

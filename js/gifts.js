@@ -52,10 +52,10 @@ const gifts = {
       { src: "assets/photos/family-walk.svg", alt: "Un paseo en familia", caption: "Coleccionando momentos." }
     ],
     restaurants: [
-      { name: "Casa Nopal", type: "Mexicano contemporáneo", description: "Sabores conocidos con un toque especial.", image: "assets/restaurants/casa-nopal.svg" },
-      { name: "La Terraza", type: "Cocina de autor", description: "Una mesa tranquila para disfrutar sin prisa.", image: "assets/restaurants/la-terraza.svg" },
-      { name: "Pasta Mía", type: "Italiana", description: "Pasta fresca, pan calientito y mucha conversación.", image: "assets/restaurants/pasta-mia.svg" },
-      { name: "Brasa & Sal", type: "Parrilla", description: "Una celebración con sabores al centro de la mesa.", image: "assets/restaurants/brasa-sal.svg" }
+      { name: "La Palomita", type: "Comida mexicana", description: "Almuerzos y comidas corridas mexicanas.", image: "assets/restaurants/la-palomita.svg" },
+      { name: "Tacos Nicho", type: "Tacos", description: "Tacos de cualquier guiso.", image: "assets/restaurants/tacos-nicho.svg" },
+      { name: "Wakaburguers", type: "Hamburguesas", description: "Hamburguesas bien servidas.", image: "assets/restaurants/wakaburguers.svg" },
+      { name: "Cafetería", type: "Café y pan", description: "Tomar un café y un pan en la cafetería de tu elección.", image: "assets/restaurants/cafeteria.svg" }
     ]
   },
   papa: {
@@ -112,10 +112,10 @@ const gifts = {
       { src: "assets/photos/family-lights.svg", alt: "Luces de Navidad", caption: "La alegría también se construye." }
     ],
     restaurants: [
-      { name: "El Fogón", type: "Parrilla mexicana", description: "Cortes al fuego y ambiente para celebrar.", image: "assets/restaurants/brasa-sal.svg" },
-      { name: "Casa Nopal", type: "Mexicano contemporáneo", description: "Una vuelta deliciosa a los sabores de siempre.", image: "assets/restaurants/casa-nopal.svg" },
-      { name: "La Terraza", type: "Cocina de autor", description: "Buena vista, buena comida y mejor compañía.", image: "assets/restaurants/la-terraza.svg" },
-      { name: "Pasta Mía", type: "Italiana", description: "La excusa perfecta para comer rico y platicar.", image: "assets/restaurants/pasta-mia.svg" }
+      { name: "La Palomita", type: "Comida mexicana", description: "Almuerzos y comidas corridas mexicanas.", image: "assets/restaurants/la-palomita.svg" },
+      { name: "Tacos Nicho", type: "Tacos", description: "Tacos de cualquier guiso.", image: "assets/restaurants/tacos-nicho.svg" },
+      { name: "Wakaburguer", type: "Hamburguesas", description: "Hamburguesas bien servidas.", image: "assets/restaurants/wakaburguers.svg" },
+      { name: "Cafetería", type: "Café y pan", description: "Tomar un café y un pan en la cafetería de tu elección.", image: "assets/restaurants/cafeteria.svg" }
     ]
   }
 };

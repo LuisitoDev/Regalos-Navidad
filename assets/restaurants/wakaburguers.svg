@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Hamburguesa">
+  <rect width="800" height="600" fill="#f3d59b"/>
+  <circle cx="400" cy="300" r="255" fill="#fff8e8"/>
+  <ellipse cx="400" cy="472" rx="220" ry="28" fill="#173d36" opacity=".14"/>
+  <path d="M190 400q18-176 210-176t210 176z" fill="#d99043"/>
+  <path d="M220 380q180-84 360 0v28H220z" fill="#6c382d"/>
+  <path d="M220 405q180 45 360 0l-12 30q-168 52-336 0z" fill="#7ca45a"/>
+  <path d="M235 435q165 58 330 0l-15 29q-150 56-300 0z" fill="#e8c34f"/>
+  <path d="M220 464q180 76 360 0l-12 27q-168 68-336 0z" fill="#6c382d"/>
+  <path d="M190 490h420q-28 52-210 52t-210-52z" fill="#d99043"/>
+  <path d="M292 250q4-68 18-3M380 232q1-72 17-4M473 245q3-58 16-4" fill="none" stroke="#f8e6be" stroke-width="10" stroke-linecap="round"/>
+</svg>

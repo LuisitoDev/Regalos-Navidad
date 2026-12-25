@@ -17,9 +17,6 @@ const letterContent = $("#letter-content");
 const experienceList = $("#experience-list");
 const restaurantList = $("#restaurant-list");
 const selectionStatus = $("#selection-status");
-const wheel = $("#restaurant-wheel");
-const rouletteResult = $("#roulette-result");
-const spinButton = $("#spin-roulette");
 const acceptanceCard = $("#acceptance-card");
 const acceptanceMessage = $("#acceptance-message");
 const acceptButton = $("#accept-gift");
@@ -36,23 +33,6 @@ $("#letter-message").textContent = gift.letter.message;
 $("#letter-memories").innerHTML = (gift.letter.memories || [])
   .map((memory) => `<p><span aria-hidden="true">✦</span>${memory}</p>`)
   .join("");
-
-let wheelRotation = 0;
-let isSpinning = false;
-
-function renderRestaurantWheel() {
-  const segment = 360 / gift.restaurants.length;
-  wheel.style.setProperty("--segment", `${segment}deg`);
-  wheel.innerHTML = gift.restaurants
-    .map(
-      (restaurant, index) => `
-        <span class="wheel-label" style="--label-angle: ${index * segment + segment / 2}deg">
-          <span>${restaurant.name}</span>
-        </span>
-      `
-    )
-    .join("");
-}
 
 function renderExperiences() {
   experienceList.innerHTML = gift.experiences
@@ -113,32 +93,6 @@ function showSelection(name) {
   localStorage.setItem(`christmas-gift-${giftKey}`, name);
 }
 
-function showRouletteResult(restaurant) {
-  rouletteResult.innerHTML = `La suerte eligió <strong>${restaurant.name}</strong>.`;
-  showSelection(restaurant.name);
-  localStorage.setItem(`christmas-roulette-${giftKey}`, restaurant.name);
-}
-
-function spinRoulette() {
-  if (isSpinning) return;
-  isSpinning = true;
-  spinButton.disabled = true;
-  rouletteResult.textContent = "Girando...";
-
-  const winnerIndex = Math.floor(Math.random() * gift.restaurants.length);
-  const segment = 360 / gift.restaurants.length;
-  const target = 360 - winnerIndex * segment - segment / 2;
-  wheelRotation += 1440 + target - (wheelRotation % 360);
-  wheel.style.transform = `rotate(${wheelRotation}deg)`;
-
-  window.setTimeout(() => {
-    showRouletteResult(gift.restaurants[winnerIndex]);
-    showToast(`La ruleta eligió ${gift.restaurants[winnerIndex].name}`);
-    isSpinning = false;
-    spinButton.disabled = false;
-  }, 2600);
-}
-
 function celebrateAcceptance() {
   acceptanceCard.classList.add("is-accepted");
   acceptButton.disabled = true;
@@ -187,7 +141,6 @@ $("#surprise-me").addEventListener("click", () => {
   showToast(`¡La sorpresa será en ${choice.name}!`);
 });
 
-spinButton.addEventListener("click", spinRoulette);
 acceptButton.addEventListener("click", celebrateAcceptance);
 
 $("#gallery").addEventListener("click", (event) => {
@@ -207,15 +160,9 @@ lightbox.addEventListener("click", (event) => {
 renderExperiences();
 renderRestaurants();
 renderGallery();
-renderRestaurantWheel();
 const savedRestaurant = localStorage.getItem(`christmas-gift-${giftKey}`);
 if (savedRestaurant && gift.restaurants.some(({ name }) => name === savedRestaurant)) {
   showSelection(savedRestaurant);
-}
-const savedRoulette = localStorage.getItem(`christmas-roulette-${giftKey}`);
-if (savedRoulette) {
-  const restaurant = gift.restaurants.find(({ name }) => name === savedRoulette);
-  if (restaurant) rouletteResult.innerHTML = `Última elección: <strong>${restaurant.name}</strong>.`;
 }
 if (localStorage.getItem(`christmas-accepted-${giftKey}`) === "true") {
   celebrateAcceptance();

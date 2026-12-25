@@ -143,19 +143,6 @@ h2 { margin-bottom: 1rem; font-size: clamp(2rem, 8vw, 3.5rem); }
 .surprise-button { display: block; margin: 1.8rem auto 0; padding: .75rem 1.4rem; border: 0; border-radius: 2rem; color: var(--cream); background: var(--red); font-weight: 700; cursor: pointer; }
 .surprise-button span { color: var(--gold); }
 .selection-status { min-height: 1.5em; margin: 1rem 0 0; color: var(--green); text-align: center; font-size: .85rem; font-weight: 700; }
-.roulette-section { padding: 5rem 1.25rem; color: var(--cream); background: var(--green); }
-.roulette-section .section-heading > p:last-child { color: #c4d4cc; }
-.roulette { position: relative; width: min(82vw, 19rem); height: min(82vw, 19rem); margin: 2.2rem auto 1.5rem; }
-.restaurant-wheel { position: absolute; inset: 0; overflow: hidden; border: .7rem solid var(--gold); border-radius: 50%; background: conic-gradient(#b75445 0 25%, #d29b52 25% 50%, #2f6758 50% 75%, #8b4b46 75% 100%); box-shadow: 0 .9rem 1.7rem rgba(0,0,0,.25); transition: transform 2.6s cubic-bezier(.14,.75,.18,1); }
-.restaurant-wheel::after { position: absolute; top: 50%; left: 50%; width: 2.2rem; height: 2.2rem; border: .35rem solid var(--cream); border-radius: 50%; background: var(--green); content: ""; transform: translate(-50%, -50%); }
-.wheel-label { position: absolute; top: 50%; left: 50%; width: 40%; color: white; font-size: .65rem; font-weight: 700; text-align: center; text-shadow: 0 1px 2px rgba(0,0,0,.3); transform: rotate(var(--label-angle)) translateY(-6.2rem); transform-origin: 0 0; }
-.wheel-label > span { display: block; transform: rotate(calc(var(--label-angle) * -1)); }
-.roulette-pointer { position: absolute; z-index: 2; top: -.75rem; left: 50%; width: 0; height: 0; border-right: .8rem solid transparent; border-left: .8rem solid transparent; border-top: 1.8rem solid var(--cream); filter: drop-shadow(0 2px 2px rgba(0,0,0,.25)); transform: translateX(-50%); }
-.roulette-result { min-height: 1.6em; margin: 0 auto 1.2rem; color: #f0d59c; text-align: center; }
-.roulette-result strong { color: white; font-family: "Playfair Display", serif; font-size: 1.25rem; }
-.spin-button { display: block; margin: auto; padding: .75rem 1.4rem; border: 0; border-radius: 2rem; color: var(--green); background: var(--gold); font-weight: 700; cursor: pointer; }
-.spin-button:disabled { cursor: wait; opacity: .65; }
-.spin-button span { margin-right: .25rem; color: var(--red); }
 .gallery-section { background: var(--cream); }
 .gallery { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 9rem; gap: .7rem; max-width: 52rem; margin: auto; }
 .gallery-item { position: relative; min-width: 0; padding: 0; overflow: hidden; border: 0; border-radius: .7rem; cursor: pointer; }
@@ -191,7 +178,7 @@ h2 { margin-bottom: 1rem; font-size: clamp(2rem, 8vw, 3.5rem); }
 .toast.is-visible { opacity: 1; transform: none; }
 
 @media (min-width: 640px) {
-  .reveal-section, .letter-section, .restaurants-section, .gallery-section, .closing-section, .acceptance-section, .roulette-section { padding: 7rem 2rem; }
+  .reveal-section, .letter-section, .restaurants-section, .gallery-section, .closing-section, .acceptance-section { padding: 7rem 2rem; }
   .reveal-section { padding-bottom: 1.5rem; }
   .restaurant-grid { grid-template-columns: 1fr 1fr; }
   .experience-grid { grid-template-columns: 1fr 1fr; }
