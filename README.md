@@ -27,6 +27,8 @@ Sitio estático, mobile-first y sin backend para compartir un regalo personaliza
 
 Las listas compartidas `sharedExperiences` y `sharedRestaurants` aplican a todos los destinatarios para mantener las mismas opciones. La tarjeta de aventura propone planes como cine, estadio, boliche o un paseo, sin pedir elegir una actividad específica. Al final de las tarjetas se revela también una salida a comer juntos.
 
+El monto del vale se configura en `voucherAmount` por destinatario: `$1,500 MXN` para mamá y papá, y `$1,000 MXN` para hermano y hermana.
+
 La propiedad `letter` controla la carta personalizada (`greeting`, `message` y `memories`). El botón **“Sorpréndeme”** elige al azar entre los restaurantes definidos para cada familiar. La aceptación del regalo y las selecciones se guardan únicamente en `localStorage`.
 
 Las fotos de ejemplo son SVG locales para que el proyecto funcione inmediatamente y cargue rápido. Puedes reemplazarlas por `.jpg`, `.webp` o `.png` sin cambiar la plantilla.

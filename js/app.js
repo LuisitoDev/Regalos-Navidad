@@ -8,6 +8,7 @@ requestAnimationFrame(() => document.documentElement.style.removeProperty("scrol
 const params = new URLSearchParams(window.location.search);
 const giftKey = params.get("gift")?.toLowerCase() || "mama";
 const gift = gifts[giftKey] || gifts.mama;
+const voucherAmount = gift.voucherAmount.toLocaleString("es-MX");
 
 const $ = (selector) => document.querySelector(selector);
 const openButton = $("#open-gift");
@@ -31,6 +32,7 @@ document.title = `Un regalo para ${gift.name}`;
 $("#welcome-message").textContent = `${gift.name}, ${gift.welcome}`;
 $("#closing-message").textContent = gift.closing;
 $("#surprise-message").textContent = gift.surpriseMessage;
+$("#voucher-amount").textContent = voucherAmount;
 $("#letter-preview-name").textContent = gift.name;
 $("#letter-greeting").textContent = gift.letter.greeting;
 $("#letter-message").textContent = gift.letter.message;
@@ -47,8 +49,8 @@ function renderExperiences() {
           <div class="experience-card__content">
             <p class="experience-label">${experience.label}</p>
             <h3>${experience.title}</h3>
-            <p>${experience.description}</p>
-            ${experience.detail ? `<p class="experience-detail">${experience.detail}</p>` : ""}
+            <p>${experience.description.replace(/\{voucherAmount\}/g, voucherAmount)}</p>
+            ${experience.detail ? `<p class="experience-detail">${experience.detail.replace(/\{voucherAmount\}/g, voucherAmount)}</p>` : ""}
           </div>
         </article>
       `

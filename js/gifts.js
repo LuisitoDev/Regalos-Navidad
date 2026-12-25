@@ -4,7 +4,7 @@ const sharedExperiences = [
     id: "compras",
     label: "Día de compras",
     title: "Elige algo para ti",
-    description: "Una salida para que puedas comprar eso que te hace ilusión.",
+    description: "Un vale de ${voucherAmount} MXN para comprar algo que te haga ilusión.",
     image: "assets/photos/family-lights.svg"
   },
   {
@@ -27,7 +27,7 @@ const sharedExperiences = [
     label: "Combina tus experiencias",
     title: "Puedes elegir varias",
     description: "Combina las opciones que más te gusten: compras, un regalo de tienda en línea y una actividad.",
-    detail: "$1,000 MXN para compras y actividades patrocinadas.",
+    detail: "$${voucherAmount} MXN para compras y actividades patrocinadas.",
     image: "assets/photos/family-sunrise.svg"
   }
 ];
@@ -42,6 +42,7 @@ const sharedRestaurants = [
 const gifts = {
   mama: {
     name: "Mamá",
+    voucherAmount: 1500,
     welcome: "gracias por darme todo tu amor, cariño y apoyo.",
     surpriseMessage: "Esta salida sería solo entre tú y yo, para que podramos pasar tiempo madre e hijo.",
     closing:
@@ -67,6 +68,7 @@ const gifts = {
   },
   papa: {
     name: "Papá",
+    voucherAmount: 1500,
     welcome: "gracias por todo tu apoyo, tu cariño, y tu esfuerzo por mi.",
     surpriseMessage: "Esta salida sería solo entre tú y yo, para que podramos pasar tiempo padre e hijo.",
     closing:
@@ -95,6 +97,7 @@ const gifts = {
 gifts.brother = {
   ...gifts.papa,
   name: "Bryan",
+  voucherAmount: 1000,
   welcome: "te quiero bastante y se que puedo contar contigo.",
   surpriseMessage: "Esta salida sería solo entre tú y yo, para que podramos pasar tiempo como hermanos.",
   closing: "Eres alguien muy especial en mi vida, y quiero que sepas que siempre podrás contar conmigo como hermanos.",
@@ -114,6 +117,7 @@ gifts.brother = {
 gifts.sister = {
   ...gifts.mama,
   name: "Verito",
+  voucherAmount: 1000,
   welcome: "te quiero bastante y espero seguir compartiendo momentos especiales contigo.",
   surpriseMessage: "Esta salida sería solo entre tú y yo, para que podramos pasar tiempo como hermanos.",
   closing: "Eres una persona muy especial en mi vida, y quiero que sepas que siempre podrás contar conmigo como hermanos.",

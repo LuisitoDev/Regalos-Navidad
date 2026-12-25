@@ -86,7 +86,7 @@ h2 { margin-bottom: 1rem; font-size: clamp(2rem, 8vw, 3.5rem); }
 .voucher-mark { display: grid; width: 2.4rem; height: 2.4rem; place-items: center; margin: 0 auto 1rem; border: 1px solid var(--gold); border-radius: 50%; color: var(--gold); font-family: Georgia, serif; font-size: 1.4rem; }
 .voucher-label { margin-bottom: .4rem; color: #c4d4cc; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; }
 .voucher-amount { margin-bottom: .65rem; font-family: "Playfair Display", serif; font-size: clamp(2.7rem, 12vw, 4.5rem); line-height: 1; }
-.voucher-amount span { font-family: "DM Sans", sans-serif; font-size: 1rem; font-weight: 500; }
+.voucher-amount > span:last-child { font-family: "DM Sans", sans-serif; font-size: 1rem; font-weight: 500; }
 .voucher-note { margin: 0; color: #c4d4cc; font-size: .8rem; }
 .meal-note { display: flex; max-width: 28rem; gap: 1rem; margin: 0 auto; padding: 1.3rem 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .meal-icon { color: var(--red); font-size: 1.7rem; }
